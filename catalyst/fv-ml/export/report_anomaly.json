@@ -1,0 +1,38 @@
+{
+ "demo": {
+  "n_expenses": 1255,
+  "iforest_score_exact_max_abs_diff": 1.1102230246251565e-16,
+  "jsfit_vs_skfit_score_pearson": 0.9907,
+  "jsfit_vs_skfit_score_spearman": 0.9868,
+  "outliers_sklearn": 38,
+  "outliers_js": 38,
+  "outlier_overlap": 33,
+  "pipeline_flagged_python": 8,
+  "pipeline_flagged_js": 8,
+  "pipeline_flag_overlap": 8,
+  "flags_only_js": [],
+  "flags_only_python": [],
+  "z_score_max_abs_diff": 0.00004996331331819093,
+  "reasons_identical_on_shared_flags": true,
+  "composite_score_mean_abs_diff": 0.009,
+  "composite_score_max_abs_diff": 0.03900000000000001
+ },
+ "user": {
+  "n_expenses": 634,
+  "iforest_score_exact_max_abs_diff": 1.1102230246251565e-16,
+  "jsfit_vs_skfit_score_pearson": 0.9908,
+  "jsfit_vs_skfit_score_spearman": 0.9851,
+  "outliers_sklearn": 19,
+  "outliers_js": 19,
+  "outlier_overlap": 19,
+  "pipeline_flagged_python": 10,
+  "pipeline_flagged_js": 10,
+  "pipeline_flag_overlap": 10,
+  "flags_only_js": [],
+  "flags_only_python": [],
+  "z_score_max_abs_diff": 0.000049975189405415676,
+  "reasons_identical_on_shared_flags": false,
+  "composite_score_mean_abs_diff": 0.0082,
+  "composite_score_max_abs_diff": 0.20600000000000007
+ }
+}

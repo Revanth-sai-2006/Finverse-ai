@@ -1,0 +1,13 @@
+const { LSTMModel } = require("../functions/finverse_ml/lib/lstm");
+const { XGBClassifierJS } = require("../functions/finverse_ml/lib/xgb");
+const fs = require("fs");
+const lstm = new LSTMModel(require("../functions/finverse_ml/model/lstm.json"));
+const S = JSON.parse(fs.readFileSync(__dirname + "/lstm_samples.json"));
+let mx = 0, t0 = Date.now();
+S.X.forEach((x, i) => { mx = Math.max(mx, Math.abs(lstm.predict(x) - S.Y[i])); });
+console.log(`LSTM: ${S.X.length} windows, max |JS-Keras| = ${mx.toExponential(2)}, ${(Date.now()-t0)/S.X.length} ms/pass`);
+const xgb = new XGBClassifierJS(require("../functions/finverse_ml/model/risk_xgb.json"));
+const X = JSON.parse(fs.readFileSync(__dirname + "/xgb_samples.json"));
+let m2 = 0, agree = 0; t0 = Date.now();
+X.X.forEach((x, i) => { const p = xgb.predictProba(x); p.forEach((v, k) => (m2 = Math.max(m2, Math.abs(v - X.P[i][k])))); const a = p.indexOf(Math.max(...p)), b = X.P[i].indexOf(Math.max(...X.P[i])); if (a === b) agree++; });
+console.log(`XGB: ${X.X.length} rows, max |JS-predict_proba| = ${m2.toExponential(2)}, argmax agreement ${agree}/${X.X.length}, ${(Date.now()-t0)/X.X.length} ms/row`);

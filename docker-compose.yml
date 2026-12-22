@@ -1,0 +1,73 @@
+# finVerse AI: full stack (Next.js + FastAPI + PostgreSQL + Redis)
+# Usage: docker compose up --build   →  http://localhost:3000  (API docs: http://localhost:8000/docs)
+name: finverse-ai
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-finverse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finverse}
+      POSTGRES_DB: ${POSTGRES_DB:-finverse}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finverse} -d ${POSTGRES_DB:-finverse}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        INSTALL_ML: ${INSTALL_ML:-true}
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-finverse}:${POSTGRES_PASSWORD:-finverse}@postgres:5432/${POSTGRES_DB:-finverse}
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      AUTO_CREATE_TABLES: "false"      # schema is managed by Alembic (run in the container CMD)
+      SEED_DEMO_ON_STARTUP: "false"   # seeded once by the container CMD (avoids multi-worker races)
+      FORECAST_USE_LSTM: "true"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # baked in at build time; the browser calls the API directly
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

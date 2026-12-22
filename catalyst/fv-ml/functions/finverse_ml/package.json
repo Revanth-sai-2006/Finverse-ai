@@ -1,0 +1,1 @@
+{ "name": "finverse_ml", "version": "1.0.0", "main": "index.js", "private": true, "description": "finVerse AI trained models (LSTM forecast, XGBoost risk, Isolation Forest anomalies) in plain JS", "dependencies": {} }

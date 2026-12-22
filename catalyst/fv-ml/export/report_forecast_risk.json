@@ -1,0 +1,22 @@
+{
+ "demo": {
+  "lstm_12_step_autoregressive_max_abs_diff": 5.504000569200862e-8,
+  "method": "lstm",
+  "risk_cases": 5,
+  "risk_profile_agreement": 5,
+  "risk_proba_max_abs_diff": 0,
+  "forecast_ms_500_paths_30y": 44,
+  "p50_30y": 412279551,
+  "summary": "In 30 years your median projected net worth is ₹41.23 Cr (80% range ₹26.03 Cr – ₹65.64 Cr)."
+ },
+ "user": {
+  "lstm_12_step_autoregressive_max_abs_diff": 1.6591699864010323e-7,
+  "method": "lstm",
+  "risk_cases": 5,
+  "risk_profile_agreement": 5,
+  "risk_proba_max_abs_diff": 0,
+  "forecast_ms_500_paths_30y": 49,
+  "p50_30y": 96790002,
+  "summary": "In 30 years your median projected net worth is ₹9.68 Cr (80% range ₹6.05 Cr – ₹15.37 Cr)."
+ }
+}

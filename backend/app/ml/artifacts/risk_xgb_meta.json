@@ -1,0 +1,40 @@
+{
+  "features": [
+    "age",
+    "annual_income_lakh",
+    "dependents",
+    "emergency_months",
+    "debt_to_income",
+    "horizon",
+    "loss_reaction",
+    "knowledge",
+    "income_stability",
+    "experience",
+    "goal_priority"
+  ],
+  "labels": [
+    "Conservative",
+    "Moderate",
+    "Aggressive"
+  ],
+  "accuracy": 0.8069,
+  "f1_macro": 0.8114,
+  "n_samples": 8000,
+  "thresholds": [
+    5.502071244618934,
+    6.943157510618717
+  ],
+  "feature_importance": {
+    "age": 0.1013,
+    "annual_income_lakh": 0.0229,
+    "dependents": 0.0609,
+    "emergency_months": 0.0318,
+    "debt_to_income": 0.0385,
+    "horizon": 0.1403,
+    "loss_reaction": 0.1704,
+    "knowledge": 0.0978,
+    "income_stability": 0.0868,
+    "experience": 0.1126,
+    "goal_priority": 0.1366
+  }
+}

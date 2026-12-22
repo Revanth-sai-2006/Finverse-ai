@@ -1,0 +1,4 @@
+# Optional: enables the LSTM wealth forecaster (API falls back to a statistical
+# model + Monte Carlo when TensorFlow is not installed).
+-r requirements.txt
+tensorflow>=2.16

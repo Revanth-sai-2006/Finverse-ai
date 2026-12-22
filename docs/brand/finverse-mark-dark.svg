@@ -1,0 +1,7 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="xg" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8298FF"/><stop offset="1" stop-color="#64DCC5"/></linearGradient>
+<linearGradient id="xs" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="#0D1530"/><rect width="64" height="64" rx="15" fill="url(#xs)"/><rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="rgba(190,205,255,.16)"/>
+<mask id="xm" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M30 52V26a10 10 0 0 1 10-10h3" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round"/></mask>
+<g mask="url(#xm)"><g transform="rotate(-20 32 36)"><ellipse cx="32" cy="36" rx="24" ry="8.2" fill="none" stroke="url(#xg)" stroke-width="3"/></g></g>
+<path d="M30 52V26a10 10 0 0 1 10-10h3M22 29.5h15" fill="none" stroke="#F4F6FF" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-20 32 36)"><path d="M8 36A24 8.2 0 0 0 56 36" fill="none" stroke="url(#xg)" stroke-width="3" stroke-linecap="round"/><circle cx="52.8" cy="40.1" r="3.8" fill="#64DCC5" stroke="#0D1530" stroke-width="2"/></g></svg>
